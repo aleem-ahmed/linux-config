@@ -18,7 +18,7 @@ colors()
 	done
 }
 
-zipproj()
+zipgit()
 {
 	local dir="${1%/}"
 
