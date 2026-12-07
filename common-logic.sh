@@ -22,5 +22,5 @@ zipgit()
 {
 	local dir="${1%/}"
 
-	zip -r "$dir.zip" "$dir" -x "$dir/target/*" "$dir/.git/*" "$dir/.env"
+	zip -r "$dir.zip" "$dir" -x "$dir/target/*" "$dir/.git/*" "$dir/.env" "$dir/node_modules/*"
 }
