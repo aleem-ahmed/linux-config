@@ -2,19 +2,19 @@
 
 Move the contents of this git repo into the home directory. Then follow what the prompt says.
 
-# Protect Your Repos
 
-`./protect-repos.sh` adds a ruleset to every repo you own so the default branch only changes through a pull request
-(no direct pushes, no force pushes, can't be deleted). You can still merge your own PRs.
+# Protect This Repo
+
+`./protect-repo.sh` adds a ruleset to this repo (aleem-ahmed/linux-config) so its default branch only changes through
+a pull request: no direct pushes, no force pushes, and it can't be deleted. You're the repo admin, so you can
+still push directly; collaborators and apps like Claude can't.
 
 ```zsh
-./protect-repos.sh --dry-run                # see what it would do
-./protect-repos.sh                          # yield-sync, w3st-io and aleem-ahmed
-./protect-repos.sh yield-sync               # just one owner
+./protect-repo.sh --dry-run    # see what it would do
+./protect-repo.sh
 ```
 
-Needs `gh` (logged in) and `jq`. Private repos on a free personal plan can't use rulesets; the script lists those at
-the end.
+Needs `gh` (logged in) and `jq`.
 
 # Tests
 
