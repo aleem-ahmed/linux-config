@@ -19,7 +19,6 @@
 !exports.sh
 !install-zsh.sh
 !install-oh-my-zsh.sh
-!protect-repos.sh
 !tests
 !tests/**
 
