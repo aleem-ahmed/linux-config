@@ -25,7 +25,7 @@ check()
 
 # --- Syntax ---
 
-for file in .bashrc install-zsh.sh install-yay.sh tests/run.sh; do
+for file in .bashrc install-zsh.sh install-yay.sh protect-repo.sh tests/run.sh; do
 	bash -n "$REPO_DIR/$file" 2>/dev/null
 	check "bash syntax: $file" 0 $?
 done
@@ -67,6 +67,41 @@ mkdir -p "$WORK_DIR/home"
 cp "$REPO_DIR/.bashrc" "$REPO_DIR/install-zsh.sh" "$WORK_DIR/home/"
 output=$(HOME="$WORK_DIR/home" PATH="/usr/bin:/bin" bash -c "source $WORK_DIR/home/.bashrc; echo done" < /dev/null 2>&1)
 check ".bashrc stays quiet in a non-interactive shell" "done" "$output"
+
+# --- protect-repo.sh, with gh faked so nothing touches GitHub ---
+
+mkdir -p "$WORK_DIR/bin"
+cat > "$WORK_DIR/bin/gh" <<'GH'
+#!/usr/bin/env bash
+echo "$*" >> "$GH_LOG"
+
+case "$1 $2" in
+	"auth status") exit 0 ;;
+	"api repos/aleem-ahmed/linux-config/rulesets") echo "$GH_EXISTING_ID" ;;
+	*) cat > "$GH_BODY" ;;
+esac
+GH
+chmod +x "$WORK_DIR/bin/gh"
+
+export GH_LOG="$WORK_DIR/gh.log" GH_BODY="$WORK_DIR/body.json"
+
+GH_EXISTING_ID="" PATH="$WORK_DIR/bin:$PATH" bash "$REPO_DIR/protect-repo.sh" >/dev/null 2>&1
+check "protect-repo: creates the ruleset on linux-config" 1 "$(grep -c -- '--method POST repos/aleem-ahmed/linux-config/rulesets ' "$GH_LOG")"
+check "protect-repo: only touches linux-config" 0 "$(grep -- '--method' "$GH_LOG" | grep -vc 'repos/aleem-ahmed/linux-config/')"
+check "protect-repo: ruleset requires a PR on the default branch" "~DEFAULT_BRANCH pull_request 0" "$(jq -r '[.conditions.ref_name.include[0], .rules[2].type, (.rules[2].parameters.required_approving_review_count | tostring)] | join(" ")' "$GH_BODY")"
+check "protect-repo: ruleset blocks force pushes and deletion" "deletion non_fast_forward" "$(jq -r '[.rules[0].type, .rules[1].type] | join(" ")' "$GH_BODY")"
+
+: > "$GH_LOG"
+GH_EXISTING_ID="42" PATH="$WORK_DIR/bin:$PATH" bash "$REPO_DIR/protect-repo.sh" >/dev/null 2>&1
+check "protect-repo: updates the existing ruleset instead of adding another" 1 "$(grep -c -- '--method PUT repos/aleem-ahmed/linux-config/rulesets/42 ' "$GH_LOG")"
+
+: > "$GH_LOG"
+GH_EXISTING_ID='{"message":"Upgrade to GitHub Pro"}' PATH="$WORK_DIR/bin:$PATH" bash "$REPO_DIR/protect-repo.sh" >/dev/null 2>&1
+check "protect-repo: an error body isn't mistaken for a ruleset id" 1 "$(grep -c -- '--method POST repos/aleem-ahmed/linux-config/rulesets ' "$GH_LOG")"
+
+: > "$GH_LOG"
+GH_EXISTING_ID="" PATH="$WORK_DIR/bin:$PATH" bash "$REPO_DIR/protect-repo.sh" --dry-run >/dev/null 2>&1
+check "protect-repo: --dry-run changes nothing" 0 "$(grep -c -- '--method' "$GH_LOG")"
 
 echo
 echo "$passed passed, $failed failed"
