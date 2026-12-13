@@ -7,7 +7,7 @@
 #   - changes must come through a pull request (0 approvals needed, so you can still merge your own PRs)
 #   - no force pushes
 #   - the default branch can't be deleted
-#   - repo admins (you) can bypass all of this; collaborators and apps like Claude can't
+#   - nobody can bypass it, admins included (Claude pushes as you, so a bypass for you would cover Claude too)
 # Re-running updates the existing ruleset instead of adding a second one.
 
 set -uo pipefail
@@ -57,13 +57,7 @@ RULESET=$(cat <<EOF
 			}
 		}
 	],
-	"bypass_actors": [
-		{
-			"actor_id": 5,
-			"actor_type": "RepositoryRole",
-			"bypass_mode": "always"
-		}
-	]
+	"bypass_actors": []
 }
 EOF
 )
