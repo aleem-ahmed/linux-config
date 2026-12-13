@@ -7,6 +7,7 @@
 #   - changes must come through a pull request (0 approvals needed, so you can still merge your own PRs)
 #   - no force pushes
 #   - the default branch can't be deleted
+#   - repo admins (you) can bypass all of this; collaborators and apps like Claude can't
 # Re-running updates the existing ruleset instead of adding a second one.
 
 set -uo pipefail
@@ -22,7 +23,7 @@ DRY_RUN=false
 for arg in "$@"; do
 	case "$arg" in
 		--dry-run) DRY_RUN=true ;;
-		-h|--help) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+		-h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
 		*) error "Unknown option: $arg" ;;
 	esac
 done
@@ -56,7 +57,13 @@ RULESET=$(cat <<EOF
 			}
 		}
 	],
-	"bypass_actors": []
+	"bypass_actors": [
+		{
+			"actor_id": 5,
+			"actor_type": "RepositoryRole",
+			"bypass_mode": "always"
+		}
+	]
 }
 EOF
 )

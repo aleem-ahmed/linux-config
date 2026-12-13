@@ -89,6 +89,7 @@ GH_EXISTING_ID="" PATH="$WORK_DIR/bin:$PATH" bash "$REPO_DIR/protect-repo.sh" >/
 check "protect-repo: creates the ruleset on linux-config" 1 "$(grep -c -- '--method POST repos/aleem-ahmed/linux-config/rulesets ' "$GH_LOG")"
 check "protect-repo: only touches linux-config" 0 "$(grep -- '--method' "$GH_LOG" | grep -vc 'repos/aleem-ahmed/linux-config/')"
 check "protect-repo: ruleset requires a PR on the default branch" "~DEFAULT_BRANCH pull_request 0" "$(jq -r '[.conditions.ref_name.include[0], .rules[2].type, (.rules[2].parameters.required_approving_review_count | tostring)] | join(" ")' "$GH_BODY")"
+check "protect-repo: only the repo admin role can bypass" "RepositoryRole 5 always 1" "$(jq -r '[.bypass_actors[0].actor_type, (.bypass_actors[0].actor_id | tostring), .bypass_actors[0].bypass_mode, (.bypass_actors | length | tostring)] | join(" ")' "$GH_BODY")"
 check "protect-repo: ruleset blocks force pushes and deletion" "deletion non_fast_forward" "$(jq -r '[.rules[0].type, .rules[1].type] | join(" ")' "$GH_BODY")"
 
 : > "$GH_LOG"
