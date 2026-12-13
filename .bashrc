@@ -1,5 +1,5 @@
 # Load Cargo environment
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 # History settings
 HISTCONTROL=ignoreboth # Avoid duplicates in history
@@ -10,13 +10,13 @@ shopt -s checkwinsize # Check window size after each command
 HISTSIZE=1000
 HISTFILESIZE=2000
 
-source ~/install-zsh.sh
-
 # If not running interactively, don't do anything
 case $- in
 	*i*) ;;
 	*) return;;
 esac
+
+source ~/install-zsh.sh
 
 # Make less more friendly for non-text input files
 [ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"

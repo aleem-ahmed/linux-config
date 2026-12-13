@@ -3,7 +3,9 @@ source ~/detect-distro.sh
 if [[ "$DISTRO" == "arch" ]]; then
 	# arch-only stuff here
 	alias zed="zeditor"
+	alias installmariadb="sudo pacman -S --needed mariadb"
 elif [[ "$DISTRO" == "mint" ]]; then
+	alias installmariadb="sudo apt install mariadb-server"
 fi
 
 # Aliases
@@ -46,10 +48,8 @@ alias npmp="npm publish --access public"
 alias hh="npx hardhat"
 alias hht="npx hardhat test"
 alias hardhattest="npx hardhat test"
-alias hardhatdeploy="npx hardhat run --network $1 scripts/deploy.js"
 
 # SQL aliases
-alias installmariadb="sudo apt install mariadb-server"
 alias sql="sudo mariadb -u root --prompt='\\u@\\h (\\d) > ' --password=password"
 alias db="sql"
 alias dbstart="sudo systemctl start mariadb"
@@ -72,10 +72,6 @@ alias gco="git checkout"
 alias gcom="git checkout master"
 alias gcoma="git checkout main"
 alias gstatus="git status"
-alias grepb="git branch -r | grep $1"
-
-# Grep alias
-alias grep2="find --type f | xargs grep -e $1 -l | xargs grep -e $2 -l"
 
 # Notes
 alias private_notes="cd ~/Desktop/private-notes"

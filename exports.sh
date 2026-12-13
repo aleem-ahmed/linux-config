@@ -1,2 +1,3 @@
-export PATH="$PATH:/home/harpoon/.local/bin"
-
+export PATH="$PATH:$HOME/.local/bin"
+export EDITOR="nvim"
+export VISUAL="nvim"
