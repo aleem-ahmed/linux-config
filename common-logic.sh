@@ -24,3 +24,19 @@ zipgit()
 
 	zip -r "$dir.zip" "$dir" -x "$dir/target/*" "$dir/.git/*" "$dir/.env" "$dir/node_modules/*"
 }
+
+hardhatdeploy()
+{
+	npx hardhat run --network "$1" scripts/deploy.js
+}
+
+grepb()
+{
+	git branch -r | grep -- "$1"
+}
+
+# Lists files that contain both patterns
+grep2()
+{
+	grep -rlZ --exclude-dir=.git -e "$1" . | xargs -0 -r grep -l -e "$2"
+}

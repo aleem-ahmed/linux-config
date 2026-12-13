@@ -20,7 +20,7 @@ else
 				brew install zsh
 			else
 				echo "Error: No supported package manager found."
-				exit 1
+				return 1
 			fi
 
 			echo "zsh installation complete."

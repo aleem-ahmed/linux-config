@@ -111,8 +111,13 @@ alias src="source ~/.zshrc && tmux source-file ~/.tmux.conf"
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+# History (oh-my-zsh keeps only 10000 lines on disk by default)
+HISTSIZE=100000
+SAVEHIST=100000
+setopt HIST_IGNORE_ALL_DUPS
+
 # bun completions
-[ -s "/home/harpoon/.bun/_bun" ] && source "/home/harpoon/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
@@ -120,5 +125,5 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 
 # >>> railway initialize >>>
-source "$HOME/.railway/env"
+[ -f "$HOME/.railway/env" ] && source "$HOME/.railway/env"
 # <<< railway initialize <<<
