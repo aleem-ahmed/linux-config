@@ -1,5 +1,6 @@
 source ~/detect-distro.sh
 
+# Distro based config
 if [[ "$DISTRO" == "arch" ]]; then
 	# arch-only stuff here
 	alias zed="zeditor"
