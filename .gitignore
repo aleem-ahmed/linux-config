@@ -25,6 +25,7 @@
 
 # Initialize Arch Linux
 !install-yay.sh
+!initialize-arch.py
 
 # Initializing Cinnamon
 !cinnamon-widget
@@ -32,8 +33,7 @@
 !gnome-terminal
 !gnome-terminal/**
 !software-check.sh
-!initialize-arch.py
-!configure-cinnamon.py
+!initialize-cinnamon.py
 
 # Hyprland
 !.config/hypr
